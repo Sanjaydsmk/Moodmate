@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="FabMoodButton" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/btn_gradient_fab</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">#fff</item>
+        <item name="android:elevation">6dp</item>
+        <item name="android:layout_margin">6dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:minWidth">56dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.03</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:shape">oval</item>
+    </style>
+
+</resources>

@@ -1,0 +1,55 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@drawable/background_gradient"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Title Section -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Your Daily Quote"
+        android:textColor="#26165c"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Mood Indicator (if available) -->
+    <TextView
+        android:id="@+id/moodIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="#7B68EE"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif"
+        android:layout_marginBottom="32dp"
+        android:visibility="gone" />
+
+    <!-- Quote Card -->
+    <TextView
+        android:id="@+id/quoteText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Loading your personalized quote..."
+        android:textColor="#343434"
+        android:textAlignment="center"
+        android:gravity="center"
+        android:fontFamily="sans-serif-light"
+        android:background="@drawable/quote_card"
+        android:textSize="22sp"
+        android:lineSpacingExtra="4dp"
+        android:padding="32dp"
+        android:minHeight="200dp"
+        android:elevation="4dp" />
+
+    <!-- Spacer -->
+    <View
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

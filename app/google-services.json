@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "166210800887",
+    "project_id": "moodmate-e9bde",
+    "storage_bucket": "moodmate-e9bde.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:166210800887:android:6d3e09a4c379c4dd2057f2",
+        "android_client_info": {
+          "package_name": "com.example.moodmate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADrxcLMQwxpe5de_PQfy8Fp1SoQZiHyU0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,72 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@drawable/background_gradient"
+    android:orientation="vertical"
+    android:padding="22dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Previous Users"
+        android:textColor="#ffffff"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+
+    <!-- Existing email and password inputs -->
+
+    <EditText
+        android:id="@+id/loginEmail"
+        android:layout_width="300dp"
+        android:layout_height="50dp"
+        android:hint="Email"
+        android:textColor="#000000"
+        android:background="@drawable/edit_background"
+        android:padding="12dp"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/loginPassword"
+        android:layout_width="300dp"
+        android:layout_height="50dp"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:textColor="#000000"
+        android:background="@drawable/edit_background"
+        android:padding="12dp"
+        android:layout_marginBottom="20dp" />
+
+    <Button
+        android:id="@+id/loginBtn"
+        android:layout_width="300dp"
+        android:layout_height="50dp"
+        android:text="Login"
+        android:background="@drawable/button_cool"
+        android:textColor="#ffffff"
+        android:textSize="18sp"
+        android:layout_marginBottom="14dp" />
+
+    <Button
+        android:id="@+id/gotoRegisterBtn"
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:text="Need an account? Register"
+        android:textColor="#ffffff"
+        android:background="@android:color/transparent"
+        android:textStyle="bold"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerProfiles"
+        android:layout_width="match_parent"
+        android:layout_height="74dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="8dp"
+        android:orientation="horizontal"
+        android:clipToPadding="false"
+        android:overScrollMode="ifContentScrolls"/>
+
+
+</LinearLayout>

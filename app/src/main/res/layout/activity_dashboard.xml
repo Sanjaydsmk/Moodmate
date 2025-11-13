@@ -1,0 +1,170 @@
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background_gradient">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="18dp">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="50dp"
+                android:layout_marginBottom="20dp"
+                android:layout_marginHorizontal="8dp"
+                app:cardCornerRadius="32dp"
+                app:cardElevation="13dp"
+                app:cardBackgroundColor="#22ffffff">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="28dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/headerImage"
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
+                        android:src="@drawable/mood_sun"
+                        android:background="@drawable/circle_emboss"
+                        android:padding="12dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Mood icon"
+                        android:elevation="6dp"/>
+
+                    <TextView
+                        android:id="@+id/welcomeText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Welcome, MoodMate User!"
+                        android:textStyle="bold"
+                        android:textColor="#26165c"
+                        android:textSize="24sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_marginTop="18dp"
+                        android:layout_gravity="center" />
+
+                    <TextView
+                        android:id="@+id/recentMoodLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Your mood today:"
+                        android:textColor="#8e24aa"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="14dp" />
+
+                    <TextView
+                        android:id="@+id/todaysMood"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="😊 Happy"
+                        android:textColor="#4f3636"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="7dp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="8dp"
+                android:gravity="center_horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_add_mood"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="Add Today's Mood"
+                    android:textColor="#ffffff"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#7b1fa2"
+                    android:layout_marginBottom="18dp"
+                    app:cornerRadius="22dp"
+                    app:icon="@drawable/ic_mood"
+                    app:iconPadding="14dp"
+                    android:elevation="5dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_view_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="View Mood History"
+                    android:textColor="#ffffff"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#512da8"
+                    app:cornerRadius="22dp"
+                    app:icon="@drawable/ic_history"
+                    android:layout_marginBottom="8dp"
+                    android:elevation="5dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_quotes"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="Daily Quote"
+                    android:textColor="#ffffff"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#8e24aa"
+                    app:cornerRadius="22dp"
+                    app:icon="@drawable/ic_quote"
+                    android:layout_marginBottom="10dp"
+                    android:elevation="5dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tipText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Reflect on your emotions. Positivity starts with awareness."
+                android:textSize="16sp"
+                android:textColor="#d25336"
+                android:layout_marginTop="30dp"
+                android:gravity="center"
+                android:maxLines="2"
+                android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Floating profile button (bottom-left) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_profile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_person"
+        android:contentDescription="Profile"
+        android:tint="#ffffff"
+        app:backgroundTint="#7b1fa2"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="26dp"
+        android:layout_marginBottom="26dp"/>
+
+    <!-- Floating sign-out button (bottom-right) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_signout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@android:drawable/ic_lock_power_off"
+        android:contentDescription="Sign Out"
+        android:tint="#ffffff"
+        app:backgroundTint="#d25336"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="26dp"
+        android:layout_marginBottom="26dp" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
