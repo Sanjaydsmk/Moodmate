@@ -1,72 +1,152 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:background="@drawable/background_gradient"
-    android:orientation="vertical"
-    android:padding="22dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center_horizontal">
+    android:background="@drawable/background_gradient"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="22dp">
 
-    <TextView
+    <!-- Logo Section -->
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Previous Users"
-        android:textColor="#ffffff"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="8dp" />
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="32dp"
+        android:gravity="center"
+        android:orientation="vertical">
 
+        <!-- Logo Container with Shadow -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:elevation="12dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="50dp"
+            app:strokeWidth="0dp">
 
-    <!-- Existing email and password inputs -->
+            <ImageView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:contentDescription="MoodMate Logo"
+                android:padding="20dp"
+                android:src="@mipmap/ic_launcher" />
+        </com.google.android.material.card.MaterialCardView>
 
-    <EditText
-        android:id="@+id/loginEmail"
+        <!-- App Name -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:letterSpacing="0.1"
+            android:text="MoodMate"
+            android:textColor="#673AB7"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Track Your Mood, Elevate Your Day"
+            android:textColor="#2C2C2C"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Login Form Section -->
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="300dp"
-        android:layout_height="50dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
         android:hint="Email"
-        android:textColor="#000000"
-        android:background="@drawable/edit_background"
-        android:padding="12dp"
-        android:layout_marginBottom="16dp" />
+        app:boxStrokeColor="#9333EA"
+        app:boxBackgroundMode="outline"
+        app:boxBackgroundColor="#FFFFFF"
+        app:boxCornerRadiusTopStart="14dp"
+        app:boxCornerRadiusTopEnd="14dp"
+        app:boxCornerRadiusBottomStart="14dp"
+        app:boxCornerRadiusBottomEnd="14dp"
+        app:hintTextColor="#9333EA"
+        android:textColorHint="#9333EA">
 
-    <EditText
-        android:id="@+id/loginPassword"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/loginEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textEmailAddress"
+            android:textColor="#000000"
+            android:padding="12dp"
+            android:minHeight="50dp" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="300dp"
-        android:layout_height="50dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
         android:hint="Password"
-        android:inputType="textPassword"
-        android:textColor="#000000"
-        android:background="@drawable/edit_background"
-        android:padding="12dp"
-        android:layout_marginBottom="20dp" />
+        app:passwordToggleEnabled="true"
+        app:passwordToggleTint="#9333EA"
+        app:boxStrokeColor="#9333EA"
+        app:boxBackgroundMode="outline"
+        app:boxBackgroundColor="#FFFFFF"
+        app:boxCornerRadiusTopStart="14dp"
+        app:boxCornerRadiusTopEnd="14dp"
+        app:boxCornerRadiusBottomStart="14dp"
+        app:boxCornerRadiusBottomEnd="14dp"
+        app:hintTextColor="#9333EA"
+        android:textColorHint="#9333EA">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/loginPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textPassword"
+            android:textColor="#000000"
+            android:padding="12dp"
+            android:minHeight="50dp" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <Button
         android:id="@+id/loginBtn"
         android:layout_width="300dp"
         android:layout_height="50dp"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/button_purple"
         android:text="Login"
-        android:background="@drawable/button_cool"
-        android:textColor="#ffffff"
+        android:textColor="#FFFFFF"
         android:textSize="18sp"
-        android:layout_marginBottom="14dp" />
+        android:textStyle="bold" />
 
     <Button
         android:id="@+id/gotoRegisterBtn"
         android:layout_width="280dp"
         android:layout_height="wrap_content"
-        android:text="Need an account? Register"
-        android:textColor="#ffffff"
         android:background="@android:color/transparent"
-        android:textStyle="bold"/>
+        android:text="Need an account? Register"
+        android:textColor="#673AB7"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:layout_marginBottom="12dp"
+        android:text="Previous Users"
+        android:textColor="#673AB7"
+        android:textSize="18sp"
+        android:textStyle="bold" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerProfiles"
         android:layout_width="match_parent"
         android:layout_height="74dp"
-        android:layout_marginTop="28dp"
         android:layout_marginBottom="8dp"
-        android:orientation="horizontal"
         android:clipToPadding="false"
-        android:overScrollMode="ifContentScrolls"/>
+        android:orientation="horizontal"
+        android:overScrollMode="ifContentScrolls" />
 
 
 </LinearLayout>

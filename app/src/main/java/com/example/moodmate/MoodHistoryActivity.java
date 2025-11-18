@@ -1,7 +1,9 @@
 package com.example.moodmate;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -20,6 +22,15 @@ public class MoodHistoryActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Apply theme before setContentView
+        SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
+        boolean isDarkMode = prefs.getBoolean("dark_mode", false);
+        if (isDarkMode) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        }
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mood_history);
 
@@ -40,7 +51,8 @@ public class MoodHistoryActivity extends AppCompatActivity {
                         for (DocumentSnapshot doc : snapshots.getDocuments()) {
                             String mood = doc.getString("mood");
                             Long timestamp = doc.getLong("timestamp");
-                            moodEntries.add(new MoodEntry(mood, timestamp));
+                            String reason = doc.getString("reason");
+                            moodEntries.add(new MoodEntry(mood, timestamp, reason));
                         }
                         adapter.notifyDataSetChanged();
                     }

@@ -16,9 +16,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="How are you feeling today?"
-            android:textSize="22sp"
+            android:textSize="24sp"
             android:textStyle="bold"
-            android:textColor="#26165c"
+            android:textColor="#1A1A1A"
             android:fontFamily="sans-serif-medium"
             android:layout_marginBottom="16dp"/>
 
@@ -49,10 +49,43 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="16dp">
 
             <include layout="@layout/item_mood_tired"/>
             <include layout="@layout/item_mood_calm"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <include layout="@layout/item_mood_anxious"/>
+            <include layout="@layout/item_mood_confident"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <include layout="@layout/item_mood_lonely"/>
+            <include layout="@layout/item_mood_grateful"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="24dp">
+
+            <include layout="@layout/item_mood_stressed"/>
+            <include layout="@layout/item_mood_content"/>
         </LinearLayout>
 
         <Button

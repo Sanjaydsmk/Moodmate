@@ -1,0 +1,40 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    android:layout_margin="8dp"
+    android:background="@drawable/quote_card"
+    android:elevation="3dp"
+    android:padding="12dp"
+    android:gravity="center"
+    android:id="@+id/cardGrateful">
+
+    <TextView
+        android:id="@+id/moodEmojiGrateful"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🙏"
+        android:textSize="30sp"/>
+    <TextView
+        android:id="@+id/moodLabelGrateful"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Grateful"
+        android:textSize="16sp"
+        android:textColor="#26165c"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif"
+        android:layout_marginTop="6dp"/>
+    <EditText
+        android:id="@+id/moodReasonGrateful"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:hint="Why do you feel this way?"
+        android:background="@drawable/edit_background"
+        android:textColor="#333"
+        android:textSize="14sp"
+        android:padding="8dp"
+        android:layout_marginTop="6dp"/>
+</LinearLayout>
+

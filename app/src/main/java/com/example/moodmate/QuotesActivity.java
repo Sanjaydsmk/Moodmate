@@ -1,8 +1,10 @@
 package com.example.moodmate;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -14,17 +16,32 @@ public class QuotesActivity extends AppCompatActivity {
 
     private TextView quoteText;
     private TextView moodIndicator;
+    private TextView activitySuggestion1;
+    private TextView activitySuggestion2;
+    private TextView activitySuggestion3;
     private FirebaseAuth auth;
     private FirebaseFirestore db;
     private Random random;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Apply theme before setContentView
+        SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
+        boolean isDarkMode = prefs.getBoolean("dark_mode", false);
+        if (isDarkMode) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        }
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_quotes);
 
         quoteText = findViewById(R.id.quoteText);
         moodIndicator = findViewById(R.id.moodIndicator);
+        activitySuggestion1 = findViewById(R.id.activitySuggestion1);
+        activitySuggestion2 = findViewById(R.id.activitySuggestion2);
+        activitySuggestion3 = findViewById(R.id.activitySuggestion3);
 
         auth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
@@ -51,12 +68,15 @@ public class QuotesActivity extends AppCompatActivity {
                             mood = queryDocumentSnapshots.getDocuments().get(0).getString("mood");
                         }
                         displayQuote(mood);
+                        displayActivitySuggestions(mood);
                     })
                     .addOnFailureListener(e -> {
                         displayQuote(null);
+                        displayActivitySuggestions(null);
                     });
         } else {
             displayQuote(null);
+            displayActivitySuggestions(null);
         }
     }
 
@@ -190,5 +210,139 @@ public class QuotesActivity extends AppCompatActivity {
 
         int randomIndex = random.nextInt(quotes.length);
         return quotes[randomIndex];
+    }
+
+    private void displayActivitySuggestions(String mood) {
+        String[] suggestions = getActivitySuggestions(mood);
+        
+        if (activitySuggestion1 != null) {
+            activitySuggestion1.setText("• " + suggestions[0]);
+        }
+        if (activitySuggestion2 != null) {
+            activitySuggestion2.setText("• " + suggestions[1]);
+        }
+        if (activitySuggestion3 != null) {
+            activitySuggestion3.setText("• " + suggestions[2]);
+        }
+    }
+
+    private String[] getActivitySuggestions(String mood) {
+        String[] suggestions;
+        
+        if (mood == null) {
+            suggestions = new String[]{
+                "Take a moment to reflect on your day",
+                "Go for a peaceful walk in nature",
+                "Write down three things you're grateful for"
+            };
+        } else {
+            switch (mood) {
+                case "Happy":
+                    suggestions = new String[]{
+                        "Share your joy with someone you care about",
+                        "Try a new hobby or activity you've been curious about",
+                        "Document this moment in a journal or photo"
+                    };
+                    break;
+                    
+                case "Sad":
+                    suggestions = new String[]{
+                        "Reach out to a friend or loved one for support",
+                        "Listen to uplifting music or watch a favorite movie",
+                        "Practice self-compassion and allow yourself to feel"
+                    };
+                    break;
+                    
+                case "Angry":
+                    suggestions = new String[]{
+                        "Take deep breaths and count to ten slowly",
+                        "Go for a brisk walk or do some physical exercise",
+                        "Write down your feelings in a journal to release tension"
+                    };
+                    break;
+                    
+                case "Excited":
+                    suggestions = new String[]{
+                        "Channel this energy into a creative project",
+                        "Share your excitement with friends or family",
+                        "Set goals and make plans to harness this momentum"
+                    };
+                    break;
+                    
+                case "Tired":
+                    suggestions = new String[]{
+                        "Take a short nap or rest break (20-30 minutes)",
+                        "Do some gentle stretching or light yoga",
+                        "Listen to calming music or nature sounds"
+                    };
+                    break;
+                    
+                case "Calm":
+                    suggestions = new String[]{
+                        "Practice mindfulness meditation or deep breathing",
+                        "Read a book or engage in a quiet, peaceful activity",
+                        "Take a leisurely walk and appreciate the present moment"
+                    };
+                    break;
+                    
+                case "Anxious":
+                    suggestions = new String[]{
+                        "Practice deep breathing exercises (4-7-8 technique)",
+                        "Take a break and do some light physical activity",
+                        "Write down your worries and challenge negative thoughts"
+                    };
+                    break;
+                    
+                case "Confident":
+                    suggestions = new String[]{
+                        "Set a challenging goal and take action toward it",
+                        "Share your confidence and help someone else feel good",
+                        "Document your achievements and celebrate your strengths"
+                    };
+                    break;
+                    
+                case "Lonely":
+                    suggestions = new String[]{
+                        "Reach out to a friend or family member for connection",
+                        "Join a club, group, or community activity",
+                        "Engage in activities you enjoy that can be done alone or with others"
+                    };
+                    break;
+                    
+                case "Grateful":
+                    suggestions = new String[]{
+                        "Write a gratitude list or send a thank-you message",
+                        "Share what you're grateful for with someone you care about",
+                        "Practice acts of kindness to spread gratitude"
+                    };
+                    break;
+                    
+                case "Stressed":
+                    suggestions = new String[]{
+                        "Take a short break and practice relaxation techniques",
+                        "Break tasks into smaller, manageable steps",
+                        "Do some physical exercise or go for a walk"
+                    };
+                    break;
+                    
+                case "Content":
+                    suggestions = new String[]{
+                        "Savor this peaceful moment and stay present",
+                        "Engage in activities that bring you joy and satisfaction",
+                        "Reflect on what's working well in your life right now"
+                    };
+                    break;
+                    
+                default:
+                    suggestions = new String[]{
+                        "Take a moment to reflect on your day",
+                        "Go for a peaceful walk in nature",
+                        "Write down three things you're grateful for"
+                    };
+                    break;
+            }
+        }
+        
+        return suggestions;
     }
 }

@@ -16,6 +16,9 @@
             android:name=".MoodHistoryActivity"
             android:exported="false" />
         <activity
+            android:name=".MoodAnalyticsActivity"
+            android:exported="false" />
+        <activity
             android:name=".QuotesActivity"
             android:exported="false" />
         <activity

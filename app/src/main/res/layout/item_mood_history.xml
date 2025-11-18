@@ -15,14 +15,28 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Mood"
-        android:textColor="#4f3636"
-        android:textSize="20sp"
+        android:textColor="#1A1A1A"
+        android:textSize="22sp"
         android:textStyle="bold"/>
     <TextView
         android:id="@+id/moodDateText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Timestamp"
-        android:textColor="#7b6f4b"
-        android:textSize="15sp"/>
+        android:textColor="#2C2C2C"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_marginTop="4dp"/>
+    <TextView
+        android:id="@+id/moodReasonText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Description"
+        android:textColor="#6A1B9A"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:layout_marginTop="12dp"
+        android:background="#f3e5f5"
+        android:padding="12dp"
+        android:fontFamily="sans-serif"/>
 </LinearLayout>

@@ -32,6 +32,14 @@ public class MoodHistoryAdapter extends RecyclerView.Adapter<MoodHistoryAdapter.
         MoodEntry entry = moods.get(position);
         holder.moodText.setText(entry.mood);
         holder.dateText.setText(formatTimestamp(entry.timestamp));
+        
+        // Display reason if available
+        if (entry.reason != null && !entry.reason.trim().isEmpty()) {
+            holder.reasonText.setText(entry.reason);
+            holder.reasonText.setVisibility(View.VISIBLE);
+        } else {
+            holder.reasonText.setVisibility(View.GONE);
+        }
     }
 
     @Override
@@ -40,11 +48,12 @@ public class MoodHistoryAdapter extends RecyclerView.Adapter<MoodHistoryAdapter.
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView moodText, dateText;
+        TextView moodText, dateText, reasonText;
         ViewHolder(View view) {
             super(view);
             moodText = view.findViewById(R.id.moodItemText);
             dateText = view.findViewById(R.id.moodDateText);
+            reasonText = view.findViewById(R.id.moodReasonText);
         }
     }
 
